@@ -5,177 +5,385 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>북한을 어떻게 볼 것인가 · 경기대학교 특강</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23071817' stroke='%2334534b'/%3E%3Crect x='6' y='19' width='8' height='2.6' fill='%23b7e4ce'/%3E%3Cpath d='M7 9h3.4l3.8 7.5H11L7 9zm9.5 0H25v2.4h-5.6v5.1h-2.9V9z' fill='%2313bd82'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: dark;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
-      --ink: #f4f7ff;
-      --muted: #b4c1d6;
-      --line: #a7c3fb36;
-      --accent: #b3ceff;
-      --error: #ffb9b9;
-      --small: .875rem;
+      --font-body: "Wanted Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-mono: "Proto Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --review-bg: #071817;
+      --review-surface: #0d2321;
+      --review-border: #29423e;
+      --review-border-strong: #3a5a54;
+      --review-text: #edf5f0;
+      --review-muted: #9fb3ad;
+      --review-accent: #13bd82;
+      --review-accent-hover: #25d796;
+      --review-danger: #ff967b;
+      --review-brand: #b7e4ce;
+      --review-card-radius: 4px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
     body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
+      background: var(--review-bg);
+      color: var(--review-text);
+      font-family: var(--font-body);
+    }
+
+    .auth-visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .auth-shell {
       display: grid;
+      min-block-size: 100vh;
+      min-block-size: 100dvh;
       place-items: center;
-      padding: 1.25rem;
-      background:
-        radial-gradient(ellipse at 26% 2%, #28416d 0%, transparent 56%),
-        radial-gradient(ellipse at 91% 80%, #131f3e 0%, transparent 49%),
-        linear-gradient(160deg, #10192b, #080c16 70%);
-      color: var(--ink);
+      background: radial-gradient(circle at 50% 22%, #14332e 0, #071817 54%, #04100f 100%);
+      padding: 24px;
     }
 
-    .card {
-      width: min(100%, 35rem);
-      padding: clamp(1.5rem, 7vw, 3.75rem);
-      border: 1px solid var(--line);
-      border-radius: clamp(1.4rem, 5vw, 2.125rem);
-      background: linear-gradient(145deg, #223351c7, #101929e6 86%);
-      backdrop-filter: blur(24px);
-      box-shadow: 0 2rem 5rem #02050d94, inset 0 1px 0 #ddebff17;
+    .auth-panel {
+      display: flex;
+      box-sizing: border-box;
+      /* A-series book-cover proportion (1 : √2) inspired by architectural dark reader shells */
+      inline-size: min(420px, calc(100vw - 48px), calc((100dvh - 48px) / 1.4142));
+      aspect-ratio: 1 / 1.4142;
+      block-size: auto;
+      min-block-size: 0;
+      flex-direction: column;
+      border: 1px solid #34534b;
+      border-radius: var(--review-card-radius);
+      background: linear-gradient(160deg, rgba(17, 40, 36, 0.98), rgba(7, 23, 21, 0.98));
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+      padding: 25px 27px 27px;
     }
 
-    .badge {
-      display: inline-block;
-      margin: 0 0 1.45rem;
-      padding: .44rem .73rem;
-      border: 1px solid var(--line);
-      border-radius: .45rem;
-      color: var(--accent);
-      background: #b3ceff0a;
-      font-size: var(--small);
-      font-weight: 650;
+    .auth-brand-lockup {
+      display: flex;
+      align-items: flex-start;
     }
 
-    h1 {
+    .kgu-brand {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 11px;
+      color: var(--review-brand);
+      user-select: none;
+    }
+
+    .kgu-brand-mark {
+      display: flex;
+      flex-direction: column;
+      font-weight: 900;
+      font-size: 27px;
+      line-height: 0.86;
+      letter-spacing: -0.06em;
+    }
+
+    .kgu-brand-mark span:last-child {
+      display: flex;
+      align-items: baseline;
+    }
+
+    .kgu-brand-sub {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 1px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      opacity: 0.94;
+    }
+
+    .auth-form,
+    .auth-status-copy {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: end;
+      gap: 10px;
+      padding-block-end: 7px;
+    }
+
+    .auth-access-kicker {
       margin: 0;
-      font-size: clamp(1.75rem, 5.5vw, 3rem);
-      font-weight: 750;
-      letter-spacing: -.05em;
-      line-height: 1.2;
+      color: var(--review-accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .auth-access-title {
+      margin: 0 0 4px;
+      color: var(--review-text);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.24;
       word-break: keep-all;
     }
 
-    .subtitle { margin: .85rem 0 0; color: var(--muted); }
-    form { display: grid; gap: .7rem; margin-top: 2.15rem; }
-    label { font-size: var(--small); font-weight: 650; }
-    .code-field {
-      display: flex;
-      border: 1px solid var(--line);
-      border-radius: .85rem;
-      background: #0b1323;
+    .auth-access-copy {
+      margin: 0 0 6px;
+      color: var(--review-muted);
+      font-size: 12px;
+      line-height: 1.55;
+      word-break: keep-all;
     }
-    .code-field:focus-within { border-color: var(--accent); }
-    input, button { font: inherit; }
-    input {
-      flex: 1;
-      min-width: 0;
-      min-height: 3.35rem;
-      padding: 0 .85rem;
-      border: 0;
-      border-radius: .85rem;
-      outline: none;
-      color: var(--ink);
-      background: transparent;
+
+    .auth-field {
+      display: block;
     }
-    input::placeholder { color: #9babca; opacity: 1; }
-    button { cursor: pointer; }
-    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .toggle {
-      align-self: center;
-      min-width: 3.25rem;
-      min-height: 2.75rem;
-      margin-right: .3rem;
-      border: 0;
-      border-radius: .55rem;
-      color: var(--muted);
-      background: transparent;
-      font-size: var(--small);
-    }
-    .toggle:hover { background: #abc4f01a; color: var(--ink); }
-    .submit {
-      min-height: 3.35rem;
-      margin-top: .15rem;
-      padding: .65rem 1rem;
-      border: 0;
-      border-radius: .85rem;
-      background: linear-gradient(135deg, #dceaff, #a6c5ff);
-      color: #0d203d;
-      font-weight: 750;
-      transition: filter .16s ease-out, opacity .16s ease-out;
-    }
-    .submit:hover:enabled { filter: brightness(1.09); }
-    .submit:disabled { cursor: wait; opacity: .72; }
-    .status {
-      min-height: 1.4em;
-      margin: .65rem 0 0;
-      color: var(--muted);
-      line-height: 1.4;
-      font-size: var(--small);
-    }
-    .status[data-error] { color: var(--error); }
-    .note {
-      display: flex;
-      gap: .5rem;
-      align-items: center;
-      margin: .85rem 0 0;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: var(--small);
-    }
-    .lock {
+
+    .auth-input-wrap {
       position: relative;
-      width: .65rem;
-      height: .48rem;
-      margin-top: .25rem;
-      border: 1px solid currentColor;
-      border-radius: .12rem;
+      display: block;
     }
-    .lock::before {
-      content: "";
+
+    .auth-field input {
+      inline-size: 100%;
+      box-sizing: border-box;
+      min-block-size: 38px;
+      border: 1px solid #3b5a52;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--review-text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      outline: 0;
+      padding: 0 40px 0 11px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .auth-field input::placeholder {
+      color: #8ba49b;
+      letter-spacing: 0.08em;
+      opacity: 1;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--review-accent);
+      box-shadow: 0 0 0 2px rgba(19, 189, 130, 0.16);
+    }
+
+    .auth-input-action {
       position: absolute;
-      width: .42rem;
-      height: .32rem;
-      left: 50%;
-      bottom: 100%;
-      transform: translateX(-50%);
-      border: 1px solid currentColor;
-      border-bottom: 0;
-      border-radius: .3rem .3rem 0 0;
+      inset-block-start: 50%;
+      inset-inline-end: 6px;
+      display: grid;
+      place-items: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border: 0;
+      border-radius: 3px;
+      background: none;
+      color: var(--review-muted);
+      cursor: pointer;
+      padding: 0;
+      transform: translateY(-50%);
+      transition: color 160ms ease, background 160ms ease;
+    }
+
+    .auth-input-action:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--review-text);
+    }
+
+    .auth-input-action svg {
+      inline-size: 15px;
+      block-size: 15px;
+    }
+
+    .auth-status {
+      min-block-size: 15px;
+      margin: 0;
+      color: var(--review-muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .auth-status:empty {
+      display: none;
+    }
+
+    .auth-status[data-error] {
+      color: var(--review-danger);
+    }
+
+    .auth-status[data-success] {
+      color: var(--review-accent);
+    }
+
+    .review-primary {
+      font: inherit;
+      min-block-size: 36px;
+      border: 1px solid #0a9e6d;
+      border-radius: 3px;
+      background: var(--review-accent);
+      color: #052119;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 12px;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, opacity 160ms ease;
+    }
+
+    .review-primary:hover:not(:disabled) {
+      border-color: #3be0a7;
+      background: var(--review-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .review-primary:disabled {
+      cursor: wait;
+      opacity: 0.58;
+    }
+
+    .auth-session-note {
+      margin: 2px 0 0;
+      color: var(--review-muted);
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
+
+    .auth-version-row {
+      border-block-start: 1px solid var(--review-border);
+      display: flex;
+      justify-content: flex-end;
+      margin-block-start: 8px;
+      padding-block-start: 10px;
+    }
+
+    .kgu-product-version {
+      align-items: center;
+      color: var(--review-muted);
+      display: inline-flex;
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      gap: 5px;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .kgu-product-version > :first-child {
+      color: var(--review-accent);
+      font-weight: 700;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--review-accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-height: 540px), (max-width: 340px) {
+      .auth-panel {
+        inline-size: min(420px, calc(100vw - 32px));
+        aspect-ratio: auto;
+        padding: 22px;
+      }
+
+      .auth-shell {
+        padding: 16px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .submit { transition: none; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="card" aria-labelledby="lectureTitle">
-    <p class="badge">경기대학교 특강</p>
-    <h1 id="lectureTitle">북한을 어떻게 볼 것인가</h1>
-    <p class="subtitle">2026. 12. 2. · 채수민</p>
-
-    <form id="loginForm" hidden>
-      <label for="passcodeInput">입장 코드</label>
-      <div class="code-field">
-        <input id="passcodeInput" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="입장 코드 6자리" aria-describedby="loginStatus" required>
-        <button class="toggle" id="togglePasscode" type="button" aria-label="입장 코드 표시 전환" aria-pressed="false">표시</button>
+  <main class="auth-shell">
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <div class="auth-brand-lockup">
+        <div class="kgu-brand" role="img" aria-label="KGU _26 경기대학교 특강">
+          <div class="kgu-brand-mark" aria-hidden="true"><span>KGU</span><span>_26</span></div>
+          <div class="kgu-brand-sub" aria-hidden="true"><span>Kyonggi</span><span>University</span><span>Lecture</span></div>
+        </div>
       </div>
-      <button class="submit" id="unlockButton" type="submit">강의안 열기</button>
-    </form>
-    <p class="status" id="loginStatus" aria-live="polite" role="status"></p>
-    <noscript>강의안을 열려면 JavaScript를 활성화해 주세요.</noscript>
-    <p class="note"><span class="lock" aria-hidden="true"></span>브라우저에서 안전하게 복호화됩니다</p>
+
+      <div id="checkingBox" class="auth-status-copy" aria-live="polite" hidden>
+        <p class="auth-access-kicker">ENCRYPTED SESSION</p>
+        <h1 class="auth-access-title">세션 확인 중</h1>
+        <p class="auth-access-copy" id="checkingMessage">저장된 세션으로 강의안을 복호화하고 있습니다.</p>
+        <footer class="auth-version-row">
+          <span class="kgu-product-version"><span>KGU</span><span>LECTURE · 2026.12.02</span></span>
+        </footer>
+      </div>
+
+      <form id="loginForm" class="auth-form" hidden>
+        <p class="auth-access-kicker">LECTURE ACCESS · 2026.12.02</p>
+        <h1 class="auth-access-title" id="auth-title">북한을 어떻게 볼 것인가</h1>
+        <p class="auth-access-copy">경기대학교 특강 · 채수민 — 입장 코드를 입력하면 35장 강의안이 브라우저에서 복호화됩니다.</p>
+
+        <label class="auth-field" for="passcodeInput">
+          <span class="auth-visually-hidden">입장 코드</span>
+          <span class="auth-input-wrap">
+            <input
+              id="passcodeInput"
+              type="password"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="12"
+              placeholder="PASSCODE"
+              aria-label="입장 코드"
+              aria-describedby="loginStatus"
+              required
+            >
+            <button
+              class="auth-input-action"
+              id="togglePasscode"
+              type="button"
+              aria-label="비밀번호 보기"
+              aria-pressed="false"
+            >
+              <svg id="eyeIconShow" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+              </svg>
+              <svg id="eyeIconHide" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden>
+                <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
+                <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
+                <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>
+              </svg>
+            </button>
+          </span>
+        </label>
+
+        <p class="auth-status" id="loginStatus" aria-live="polite" role="status"></p>
+        <noscript>강의안을 열려면 JavaScript를 활성화해 주세요.</noscript>
+
+        <button class="review-primary" id="unlockButton" type="submit">강의안 열기</button>
+        <p class="auth-session-note">인증 정보는 이 화면에 저장하지 않습니다.</p>
+
+        <footer class="auth-version-row">
+          <span class="kgu-product-version"><span>KGU</span><span>LECTURE · 2026.12.02</span></span>
+        </footer>
+      </form>
+    </section>
   </main>
 
   <script>
@@ -184,12 +392,16 @@
 
       const SESSION_KEY = "kgu_lecture_2026_rawkey_v1";
       const MAGIC = [0x4b, 0x47, 0x55, 0x31];
+      const checkingBox = document.getElementById("checkingBox");
+      const checkingMessage = document.getElementById("checkingMessage");
       const form = document.getElementById("loginForm");
       const passcodeInput = document.getElementById("passcodeInput");
       const toggle = document.getElementById("togglePasscode");
+      const eyeIconShow = document.getElementById("eyeIconShow");
+      const eyeIconHide = document.getElementById("eyeIconHide");
       const unlockButton = document.getElementById("unlockButton");
       const status = document.getElementById("loginStatus");
-      const card = document.querySelector(".card");
+      const card = document.querySelector(".auth-panel");
       let cachedBuffer;
 
       function setStatus(message, error = false) {
@@ -197,9 +409,14 @@
         status.toggleAttribute("data-error", error);
       }
 
-      async function fetchEncryptedDeck() {
+      function hasMagic(buffer) {
+        const header = new Uint8Array(buffer, 0, MAGIC.length);
+        return MAGIC.every((byte, i) => header[i] === byte);
+      }
+
+      async function fetchEncryptedDeck(onMessage) {
         if (cachedBuffer) return cachedBuffer;
-        setStatus("강의안 암호화 데이터 불러오는 중...");
+        if (onMessage) onMessage("강의안 암호화 데이터 불러오는 중...");
         const response = await fetch("./deck.enc", { cache: "no-store" });
         if (!response.ok) throw new Error("Encrypted deck download failed");
         const buffer = await response.arrayBuffer();
@@ -208,11 +425,6 @@
         }
         cachedBuffer = buffer;
         return cachedBuffer;
-      }
-
-      function hasMagic(buffer) {
-        const header = new Uint8Array(buffer, 0, MAGIC.length);
-        return MAGIC.every((byte, i) => header[i] === byte);
       }
 
       async function decryptWithRawKey(buf, cryptoKey) {
@@ -234,8 +446,10 @@
       toggle.addEventListener("click", () => {
         const reveal = passcodeInput.type === "password";
         passcodeInput.type = reveal ? "text" : "password";
-        toggle.textContent = reveal ? "숨기기" : "표시";
+        toggle.setAttribute("aria-label", reveal ? "비밀번호 숨기기" : "비밀번호 보기");
         toggle.setAttribute("aria-pressed", String(reveal));
+        eyeIconShow.hidden = reveal;
+        eyeIconHide.hidden = !reveal;
       });
 
       passcodeInput.addEventListener("input", () => {
@@ -261,9 +475,10 @@
         }
 
         unlockButton.disabled = true;
+        unlockButton.textContent = "복호화 중…";
         let html;
         try {
-          const buffer = await fetchEncryptedDeck();
+          const buffer = await fetchEncryptedDeck((msg) => setStatus(msg, false));
           const salt = new Uint8Array(buffer, 4, 16);
           setStatus("강의안 복호화 중...");
           const baseKey = await crypto.subtle.importKey(
@@ -298,6 +513,7 @@
           return;
         } finally {
           unlockButton.disabled = false;
+          unlockButton.textContent = "강의안 열기";
         }
         renderDecryptedDeck(html);
       });
@@ -306,10 +522,11 @@
         try {
           const savedKey = sessionStorage.getItem(SESSION_KEY);
           if (savedKey) {
-            setStatus("세션 확인 중...");
+            checkingBox.hidden = false;
+            checkingMessage.textContent = "저장된 세션으로 강의안을 복호화하고 있습니다.";
             const rawBytes = Uint8Array.from(atob(savedKey), (char) => char.charCodeAt(0));
             const aesKey = await crypto.subtle.importKey("raw", rawBytes, "AES-GCM", false, ["decrypt"]);
-            const buffer = await fetchEncryptedDeck();
+            const buffer = await fetchEncryptedDeck((msg) => { checkingMessage.textContent = msg; });
             const html = await decryptWithRawKey(buffer, aesKey);
             renderDecryptedDeck(html);
             return;
@@ -317,6 +534,7 @@
         } catch {
           try { sessionStorage.removeItem(SESSION_KEY); } catch {}
         }
+        checkingBox.hidden = true;
         setStatus("");
         form.hidden = false;
       }
