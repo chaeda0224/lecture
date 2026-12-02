@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>북한을 어떻게 볼 것인가 · 경기대학교 특강</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      --ink: #f4f7ff;
+      --muted: #b4c1d6;
+      --line: #a7c3fb36;
+      --accent: #b3ceff;
+      --error: #ffb9b9;
+      --small: .875rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(ellipse at 26% 2%, #28416d 0%, transparent 56%),
+        radial-gradient(ellipse at 91% 80%, #131f3e 0%, transparent 49%),
+        linear-gradient(160deg, #10192b, #080c16 70%);
+      color: var(--ink);
+    }
+
+    .card {
+      width: min(100%, 35rem);
+      padding: clamp(1.5rem, 7vw, 3.75rem);
+      border: 1px solid var(--line);
+      border-radius: clamp(1.4rem, 5vw, 2.125rem);
+      background: linear-gradient(145deg, #223351c7, #101929e6 86%);
+      backdrop-filter: blur(24px);
+      box-shadow: 0 2rem 5rem #02050d94, inset 0 1px 0 #ddebff17;
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 0 0 1.45rem;
+      padding: .44rem .73rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      color: var(--accent);
+      background: #b3ceff0a;
+      font-size: var(--small);
+      font-weight: 650;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 5.5vw, 3rem);
+      font-weight: 750;
+      letter-spacing: -.05em;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .subtitle { margin: .85rem 0 0; color: var(--muted); }
+    form { display: grid; gap: .7rem; margin-top: 2.15rem; }
+    label { font-size: var(--small); font-weight: 650; }
+    .code-field {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: #0b1323;
+    }
+    .code-field:focus-within { border-color: var(--accent); }
+    input, button { font: inherit; }
+    input {
+      flex: 1;
+      min-width: 0;
+      min-height: 3.35rem;
+      padding: 0 .85rem;
+      border: 0;
+      border-radius: .85rem;
+      outline: none;
+      color: var(--ink);
+      background: transparent;
+    }
+    input::placeholder { color: #9babca; opacity: 1; }
+    button { cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .toggle {
+      align-self: center;
+      min-width: 3.25rem;
+      min-height: 2.75rem;
+      margin-right: .3rem;
+      border: 0;
+      border-radius: .55rem;
+      color: var(--muted);
+      background: transparent;
+      font-size: var(--small);
+    }
+    .toggle:hover { background: #abc4f01a; color: var(--ink); }
+    .submit {
+      min-height: 3.35rem;
+      margin-top: .15rem;
+      padding: .65rem 1rem;
+      border: 0;
+      border-radius: .85rem;
+      background: linear-gradient(135deg, #dceaff, #a6c5ff);
+      color: #0d203d;
+      font-weight: 750;
+      transition: filter .16s ease-out, opacity .16s ease-out;
+    }
+    .submit:hover:enabled { filter: brightness(1.09); }
+    .submit:disabled { cursor: wait; opacity: .72; }
+    .status {
+      min-height: 1.4em;
+      margin: .65rem 0 0;
+      color: var(--muted);
+      line-height: 1.4;
+      font-size: var(--small);
+    }
+    .status[data-error] { color: var(--error); }
+    .note {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      margin: .85rem 0 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: var(--small);
+    }
+    .lock {
+      position: relative;
+      width: .65rem;
+      height: .48rem;
+      margin-top: .25rem;
+      border: 1px solid currentColor;
+      border-radius: .12rem;
+    }
+    .lock::before {
+      content: "";
+      position: absolute;
+      width: .42rem;
+      height: .32rem;
+      left: 50%;
+      bottom: 100%;
+      transform: translateX(-50%);
+      border: 1px solid currentColor;
+      border-bottom: 0;
+      border-radius: .3rem .3rem 0 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .submit { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="lectureTitle">
+    <p class="badge">경기대학교 특강</p>
+    <h1 id="lectureTitle">북한을 어떻게 볼 것인가</h1>
+    <p class="subtitle">2026. 12. 2. · 채수민</p>
+
+    <form id="loginForm" hidden>
+      <label for="passcodeInput">입장 코드</label>
+      <div class="code-field">
+        <input id="passcodeInput" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="입장 코드 6자리" aria-describedby="loginStatus" required>
+        <button class="toggle" id="togglePasscode" type="button" aria-label="입장 코드 표시 전환" aria-pressed="false">표시</button>
+      </div>
+      <button class="submit" id="unlockButton" type="submit">강의안 열기</button>
+    </form>
+    <p class="status" id="loginStatus" aria-live="polite" role="status"></p>
+    <noscript>강의안을 열려면 JavaScript를 활성화해 주세요.</noscript>
+    <p class="note"><span class="lock" aria-hidden="true"></span>브라우저에서 안전하게 복호화됩니다</p>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SESSION_KEY = "kgu_lecture_2026_rawkey_v1";
+      const MAGIC = [0x4b, 0x47, 0x55, 0x31];
+      const form = document.getElementById("loginForm");
+      const passcodeInput = document.getElementById("passcodeInput");
+      const toggle = document.getElementById("togglePasscode");
+      const unlockButton = document.getElementById("unlockButton");
+      const status = document.getElementById("loginStatus");
+      const card = document.querySelector(".card");
+      let cachedBuffer;
+
+      function setStatus(message, error = false) {
+        status.textContent = message;
+        status.toggleAttribute("data-error", error);
+      }
+
+      async function fetchEncryptedDeck() {
+        if (cachedBuffer) return cachedBuffer;
+        setStatus("강의안 암호화 데이터 불러오는 중...");
+        const response = await fetch("./deck.enc", { cache: "no-store" });
+        if (!response.ok) throw new Error("Encrypted deck download failed");
+        const buffer = await response.arrayBuffer();
+        if (buffer.byteLength <= 48 || !hasMagic(buffer)) {
+          throw new Error("Invalid encrypted deck format");
+        }
+        cachedBuffer = buffer;
+        return cachedBuffer;
+      }
+
+      function hasMagic(buffer) {
+        const header = new Uint8Array(buffer, 0, MAGIC.length);
+        return MAGIC.every((byte, i) => header[i] === byte);
+      }
+
+      async function decryptWithRawKey(buf, cryptoKey) {
+        if (!hasMagic(buf)) {
+          throw new Error("Invalid encrypted deck format");
+        }
+        const iv = new Uint8Array(buf, 20, 12);
+        const cipherAndTag = new Uint8Array(buf, 32);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, cipherAndTag);
+        return new TextDecoder().decode(plainBuf);
+      }
+
+      function renderDecryptedDeck(html) {
+        document.open();
+        document.write(html);
+        document.close();
+      }
+
+      toggle.addEventListener("click", () => {
+        const reveal = passcodeInput.type === "password";
+        passcodeInput.type = reveal ? "text" : "password";
+        toggle.textContent = reveal ? "숨기기" : "표시";
+        toggle.setAttribute("aria-pressed", String(reveal));
+      });
+
+      passcodeInput.addEventListener("input", () => {
+        passcodeInput.removeAttribute("aria-invalid");
+        if (status.hasAttribute("data-error")) {
+          setStatus("");
+        }
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (unlockButton.disabled) return;
+        if (!globalThis.crypto?.subtle) {
+          setStatus("이 환경에서는 복호화할 수 없습니다. HTTPS와 최신 브라우저를 사용해 주세요.", true);
+          return;
+        }
+
+        const passcode = passcodeInput.value.trim();
+        if (!passcode) {
+          setStatus("입장 코드를 입력해 주세요.", true);
+          passcodeInput.focus();
+          return;
+        }
+
+        unlockButton.disabled = true;
+        let html;
+        try {
+          const buffer = await fetchEncryptedDeck();
+          const salt = new Uint8Array(buffer, 4, 16);
+          setStatus("강의안 복호화 중...");
+          const baseKey = await crypto.subtle.importKey(
+            "raw", new TextEncoder().encode(passcode), "PBKDF2", false, ["deriveKey"]
+          );
+          const aesKey = await crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" },
+            baseKey, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
+          );
+          html = await decryptWithRawKey(buffer, aesKey);
+          const rawBytes = new Uint8Array(await crypto.subtle.exportKey("raw", aesKey));
+          try {
+            sessionStorage.setItem(SESSION_KEY, btoa(String.fromCharCode(...rawBytes)));
+          } catch {
+            // Unlocking the current page also works when browser storage is disabled.
+          }
+        } catch (error) {
+          if (error.name === "OperationError") {
+            setStatus("입장 코드가 올바르지 않습니다.", true);
+            passcodeInput.setAttribute("aria-invalid", "true");
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              card.animate(
+                [0, -6, 6, -6, 6, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+                { duration: 300, easing: "ease-out" }
+              );
+            }
+            passcodeInput.focus();
+            passcodeInput.select();
+          } else {
+            setStatus("강의안을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.", true);
+          }
+          return;
+        } finally {
+          unlockButton.disabled = false;
+        }
+        renderDecryptedDeck(html);
+      });
+
+      async function restoreSession() {
+        try {
+          const savedKey = sessionStorage.getItem(SESSION_KEY);
+          if (savedKey) {
+            setStatus("세션 확인 중...");
+            const rawBytes = Uint8Array.from(atob(savedKey), (char) => char.charCodeAt(0));
+            const aesKey = await crypto.subtle.importKey("raw", rawBytes, "AES-GCM", false, ["decrypt"]);
+            const buffer = await fetchEncryptedDeck();
+            const html = await decryptWithRawKey(buffer, aesKey);
+            renderDecryptedDeck(html);
+            return;
+          }
+        } catch {
+          try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+        }
+        setStatus("");
+        form.hidden = false;
+      }
+
+      restoreSession();
+    })();
+  </script>
+</body>
+</html>
