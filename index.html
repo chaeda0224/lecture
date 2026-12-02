@@ -77,37 +77,15 @@
       align-items: flex-start;
     }
 
-    .kgu-brand {
+    .kgu-wordmark {
       display: inline-flex;
-      align-items: flex-end;
-      gap: 11px;
+      flex-direction: column;
       color: var(--review-brand);
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
       user-select: none;
-    }
-
-    .kgu-brand-mark {
-      display: flex;
-      flex-direction: column;
-      font-weight: 900;
-      font-size: 27px;
-      line-height: 0.86;
-      letter-spacing: -0.06em;
-    }
-
-    .kgu-brand-mark span:last-child {
-      display: flex;
-      align-items: baseline;
-    }
-
-    .kgu-brand-sub {
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 1px;
-      font-size: 12.5px;
-      font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      opacity: 0.94;
     }
 
     .auth-form,
@@ -319,9 +297,9 @@
   <main class="auth-shell">
     <section class="auth-panel" aria-labelledby="auth-title">
       <div class="auth-brand-lockup">
-        <div class="kgu-brand" role="img" aria-label="KGU _26 경기대학교 특강">
-          <div class="kgu-brand-mark" aria-hidden="true"><span>KGU</span><span>_26</span></div>
-          <div class="kgu-brand-sub" aria-hidden="true"><span>Kyonggi</span><span>University</span><span>Lecture</span></div>
+        <div class="kgu-wordmark" role="img" aria-label="Chae Sumin">
+          <span aria-hidden="true">Chae</span>
+          <span aria-hidden="true">Sumin</span>
         </div>
       </div>
 
